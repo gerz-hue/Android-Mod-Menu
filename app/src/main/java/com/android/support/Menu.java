@@ -68,11 +68,11 @@ public class Menu {
     //********** Here you can easly change the menu appearance **********//
     public static final String TAG = "Mod_Menu"; //Tag for logcat
 
-    int TEXT_COLOR = Color.parseColor("#82CAFD");
+    int TEXT_COLOR = Color.parseColor("#4D8DFF");
     int TEXT_COLOR_2 = Color.parseColor("#FFFFFF");
-    int BTN_COLOR = Color.parseColor("#1C262D");
-    int MENU_BG_COLOR = Color.parseColor("#EE1C2A35"); //#AARRGGBB
-    int MENU_FEATURE_BG_COLOR = Color.parseColor("#DD141C22"); //#AARRGGBB
+    int BTN_COLOR = Color.parseColor("#090B10");
+    int MENU_BG_COLOR = Color.parseColor("#F00F1420"); //#AARRGGBB
+    int MENU_FEATURE_BG_COLOR = Color.parseColor("#F0090B10"); //#AARRGGBB
     int MENU_WIDTH = 290;
     int MENU_HEIGHT = 210;
     int POS_X = 0;
@@ -81,17 +81,17 @@ public class Menu {
     float MENU_CORNER = 4f;
     int ICON_SIZE = 45; //Change both width and height of image
     float ICON_ALPHA = 0.7f; //Transparent
-    int ToggleON = Color.GREEN;
-    int ToggleOFF = Color.RED;
-    int BtnON = Color.parseColor("#1b5e20");
-    int BtnOFF = Color.parseColor("#7f0000");
-    int CategoryBG = Color.parseColor("#2F3D4C");
-    int SeekBarColor = Color.parseColor("#80CBC4");
-    int SeekBarProgressColor = Color.parseColor("#80CBC4");
-    int CheckBoxColor = Color.parseColor("#80CBC4");
+    int ToggleON = Color.parseColor("#4D8DFF");
+    int ToggleOFF = Color.parseColor("#1C2433");
+    int BtnON = Color.parseColor("#4D8DFF");
+    int BtnOFF = Color.parseColor("#1C2433");
+    int CategoryBG = Color.parseColor("#1C2433");
+    int SeekBarColor = Color.parseColor("#4D8DFF");
+    int SeekBarProgressColor = Color.parseColor("#4D8DFF");
+    int CheckBoxColor = Color.parseColor("#4D8DFF");
     int RadioColor = Color.parseColor("#FFFFFF");
-    int CollapseColor = Color.parseColor("#232F2C");
-    String NumberTxtColor = "#41c300";
+    int CollapseColor = Color.parseColor("#0F1420");
+    String NumberTxtColor = "#4D8DFF";
     //********************************************************************//
 
     RelativeLayout mCollapsed, mRootContainer;
@@ -141,7 +141,7 @@ public class Menu {
         GradientDrawable gdMenuBody = new GradientDrawable();
         gdMenuBody.setCornerRadius(MENU_CORNER); //Set corner
         gdMenuBody.setColor(MENU_BG_COLOR); //Set background color
-        gdMenuBody.setStroke(1, Color.parseColor("#32cb00")); //Set border
+        gdMenuBody.setStroke(1, Color.parseColor("#1C2433")); //Set border
         //mExpanded.setBackground(gdMenuBody); //Apply GradientDrawable to it
 
         //********** The icon to open mod menu **********

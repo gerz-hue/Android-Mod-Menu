@@ -2,27 +2,20 @@
 #include "Menu/Menu.hpp"
 
 void Init(JNIEnv *env, jobject thiz, jobject ctx, jobject title, jobject subtitle) {
-    //Set sub title
-    setText(env, title, OBFUSCATE("<b>Modded by (yourname)</b>"));
+    setText(env, title, OBFUSCATE("<b>GhAzx <font color='#4D8DFF'>Mod</font></b>"));
 
-    //Set sub title
-    setText(env, subtitle, OBFUSCATE("<b><marquee><p style=\"font-size:30\">"
-                                     "<p style=\"color:green;\">Modded by LGL</p> | "
-                                     "https://github.com/LGLTeam | Lorem Ipsum is simply dummy text of the printing and typesetting</p>"
-                                     "</marquee></b>"));
+    setText(env, subtitle, OBFUSCATE("<b><marquee><font color='#8A93A6'>MOD By GhAzx</font> | <font color='#4D8DFF'>ghzxgamesy.vercel.app</font></marquee></b>"));
 
-    //Dialog Example
     Dialog(env,
            ctx,
-           OBFUSCATE("Welcome to your mod menu"),
-           OBFUSCATE("Thanks for the installation and call to action"),
-           OBFUSCATE("Visit"), // set nullptr if btn-link is not needed
-           OBFUSCATE("Close"),
-           3, // set 0 if auto-close is not needed
-           OBFUSCATE("https://github.com/LGLTeam")); // set nullptr if btn-link is not needed
+           OBFUSCATE("Selamat datang"),
+           OBFUSCATE("GhAzx Mod siap dipakai. Kunjungi web untuk game lainnya."),
+           OBFUSCATE("Kunjungi"),
+           OBFUSCATE("Tutup"),
+           3,
+           OBFUSCATE("https://ghzxgamesy.vercel.app/"));
 
-    //Toast Example
-    Toast(env, ctx, OBFUSCATE("Modded by YOU"), ToastLength::LENGTH_LONG);
+    Toast(env, ctx, OBFUSCATE("GhAzx Mod aktif"), ToastLength::LENGTH_LONG);
 }
 
 jstring Icon(JNIEnv *env, jobject thiz) {
