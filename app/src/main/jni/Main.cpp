@@ -121,7 +121,7 @@ void hack_thread() {
 
    // HOOK(targetLibName, "0x1AC88A0", hk_Update, old_Update);
     HOOK(targetLibName, "0x1ACFE64", hk_UseActionEnergy, old_UseActionEnergy);
-   // HOOK(targetLibName, "0x1ACF3D0", hk_SubMoney, old_SubMoney);
+    HOOK(targetLibName, "0x1ACF3D0", hk_SubMoney, old_SubMoney);
 #elif defined(__arm__)
 #endif
 
