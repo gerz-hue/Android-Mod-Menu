@@ -119,9 +119,9 @@ void hack_thread() {
     MindLv_f   = (void (*)(void *)) getAbsoluteAddress(targetLibName, OBFUSCATE("0x1AD0900"));
     SpiritLv_f = (void (*)(void *)) getAbsoluteAddress(targetLibName, OBFUSCATE("0x1AD093C"));
 
-    HOOK(targetLibName, "0x1AC88A0", hk_Update, old_Update);
-    HOOK(targetLibName, "0x1ACFE64", hk_UseActionEnergy, old_UseActionEnergy);
-    HOOK(targetLibName, "0x1ACF3D0", hk_SubMoney, old_SubMoney);
+   // HOOK(targetLibName, "0x1AC88A0", hk_Update, old_Update);
+   // HOOK(targetLibName, "0x1ACFE64", hk_UseActionEnergy, old_UseActionEnergy);
+   // HOOK(targetLibName, "0x1ACF3D0", hk_SubMoney, old_SubMoney);
 #elif defined(__arm__)
 #endif
 
