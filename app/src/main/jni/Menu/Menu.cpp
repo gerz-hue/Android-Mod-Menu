@@ -6,16 +6,7 @@ void Init(JNIEnv *env, jobject thiz, jobject ctx, jobject title, jobject subtitl
 
     setText(env, subtitle, OBFUSCATE("<font color='#8A93A6'>Mod By GhAzx</font>"));
 
-    Dialog(env,
-           ctx,
-           OBFUSCATE("Selamat datang"),
-           OBFUSCATE("GhAzxGames siap dipakai. Kunjungi Website GhAzx."),
-           OBFUSCATE("Kunjungi"),
-           OBFUSCATE("Tutup"),
-           3,
-           OBFUSCATE("https://ghzxgamesy.vercel.app/"));
-
-    Toast(env, ctx, OBFUSCATE("GhAzx Mod aktif"), ToastLength::LENGTH_LONG);
+    Toast(env, ctx, OBFUSCATE("GhAzxGames aktif"), ToastLength::LENGTH_LONG);
 }
 
 jstring Icon(JNIEnv *env, jobject thiz) {

@@ -585,10 +585,11 @@ public class Menu {
         android.graphics.drawable.GradientDrawable thOff = new android.graphics.drawable.GradientDrawable();
         thOff.setShape(android.graphics.drawable.GradientDrawable.OVAL); thOff.setColor(Color.parseColor("#8A93A6")); thOff.setSize(dp(18), dp(18));
         android.graphics.drawable.StateListDrawable thSel = new android.graphics.drawable.StateListDrawable();
-        thSel.addState(new int[]{android.R.attr.state_checked}, thOn);
-        thSel.addState(new int[]{}, thOff);
+        thSel.addState(new int[]{android.R.attr.state_checked}, new android.graphics.drawable.InsetDrawable(thOn, dp(2)));
+        thSel.addState(new int[]{}, new android.graphics.drawable.InsetDrawable(thOff, dp(2)));
         switchR.setTrackDrawable(trkSel);
         switchR.setThumbDrawable(thSel);
+        switchR.setSwitchMinWidth(dp(40));
         switchR.setText(featName);
         switchR.setTextColor(TEXT_COLOR_2);
         switchR.setTextSize(13);
