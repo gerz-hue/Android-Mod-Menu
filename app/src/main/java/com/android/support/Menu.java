@@ -572,12 +572,23 @@ public class Menu {
                 }
         );
         //Set colors of the switch. Comment out if you don't like it
-        try {
-            switchR.getThumbDrawable().setTintList(buttonStates);
-            switchR.getTrackDrawable().setTintList(buttonStates);
-        } catch (NullPointerException ex) {
-            Log.d(TAG, String.valueOf(ex));
-        }
+        switchR.setShowText(false);
+        android.graphics.drawable.GradientDrawable trkOn = new android.graphics.drawable.GradientDrawable();
+        trkOn.setColor(ToggleON); trkOn.setCornerRadius(dp(20)); trkOn.setSize(dp(40), dp(22));
+        android.graphics.drawable.GradientDrawable trkOff = new android.graphics.drawable.GradientDrawable();
+        trkOff.setColor(ToggleOFF); trkOff.setCornerRadius(dp(20)); trkOff.setSize(dp(40), dp(22));
+        android.graphics.drawable.StateListDrawable trkSel = new android.graphics.drawable.StateListDrawable();
+        trkSel.addState(new int[]{android.R.attr.state_checked}, trkOn);
+        trkSel.addState(new int[]{}, trkOff);
+        android.graphics.drawable.GradientDrawable thOn = new android.graphics.drawable.GradientDrawable();
+        thOn.setShape(android.graphics.drawable.GradientDrawable.OVAL); thOn.setColor(Color.WHITE); thOn.setSize(dp(18), dp(18));
+        android.graphics.drawable.GradientDrawable thOff = new android.graphics.drawable.GradientDrawable();
+        thOff.setShape(android.graphics.drawable.GradientDrawable.OVAL); thOff.setColor(Color.parseColor("#8A93A6")); thOff.setSize(dp(18), dp(18));
+        android.graphics.drawable.StateListDrawable thSel = new android.graphics.drawable.StateListDrawable();
+        thSel.addState(new int[]{android.R.attr.state_checked}, thOn);
+        thSel.addState(new int[]{}, thOff);
+        switchR.setTrackDrawable(trkSel);
+        switchR.setThumbDrawable(thSel);
         switchR.setText(featName);
         switchR.setTextColor(TEXT_COLOR_2);
         switchR.setTextSize(13);
