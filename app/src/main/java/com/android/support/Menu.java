@@ -139,10 +139,11 @@ public class Menu {
         // mExpanded.setPadding(1, 1, 1, 1); //So borders would be visible
         mExpanded.setLayoutParams(new LinearLayout.LayoutParams(dp(MENU_WIDTH), WRAP_CONTENT));
         GradientDrawable gdMenuBody = new GradientDrawable();
-        gdMenuBody.setCornerRadius(MENU_CORNER); //Set corner
+        gdMenuBody.setCornerRadius(dp(18)); //Set corner
         gdMenuBody.setColor(MENU_BG_COLOR); //Set background color
         gdMenuBody.setStroke(1, Color.parseColor("#1C2433")); //Set border
-        //mExpanded.setBackground(gdMenuBody); //Apply GradientDrawable to it
+        mExpanded.setBackground(gdMenuBody);
+        mExpanded.setClipToOutline(true); //Apply GradientDrawable to it
 
         //********** The icon to open mod menu **********
         startimage = new ImageView(context);
@@ -221,7 +222,7 @@ public class Menu {
         titleText.setVerticalGravity(16);
 
         TextView title = new TextView(context);
-        title.setTextColor(TEXT_COLOR);
+        title.setTextColor(TEXT_COLOR_2);
         title.setTextSize(18.0f);
         title.setGravity(Gravity.CENTER);
         RelativeLayout.LayoutParams rl = new RelativeLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT);
@@ -235,6 +236,7 @@ public class Menu {
         subTitle.setSingleLine(true);
         subTitle.setSelected(true);
         subTitle.setTextColor(TEXT_COLOR);
+        subTitle.setVisibility(View.GONE);
         subTitle.setTextSize(10.0f);
         subTitle.setGravity(Gravity.CENTER);
         subTitle.setPadding(0, 0, 0, 5);
@@ -437,6 +439,9 @@ public class Menu {
         };
     }
 
+    LinearLayout btnRow = null;
+    int btnRowCount = 0;
+
     private void featureList(String[] listFT, LinearLayout linearLayout) {
         //Currently looks messy right now. Let me know if you have improvements
         int featNum, subFeat = 0;
@@ -452,6 +457,7 @@ public class Menu {
             }
 
             linearLayout = llBak;
+            if (!feature.startsWith("Button_")) btnRow = null;
             if (feature.contains("CollapseAdd_")) {
                 //if (collapse != null)
                 linearLayout = mCollapse;
@@ -477,7 +483,18 @@ public class Menu {
                     SeekBar(linearLayout, featNum, strSplit[1], Integer.parseInt(strSplit[2]), Integer.parseInt(strSplit[3]));
                     break;
                 case "Button":
-                    Button(linearLayout, featNum, strSplit[1]);
+                    if (btnRow == null || btnRowCount >= 2) {
+                        btnRow = new LinearLayout(getContext);
+                        btnRow.setOrientation(LinearLayout.HORIZONTAL);
+                        linearLayout.addView(btnRow, new LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
+                        btnRowCount = 0;
+                    }
+                    Button(btnRow, featNum, strSplit[1]);
+                    View btnView = btnRow.getChildAt(btnRow.getChildCount() - 1);
+                    LinearLayout.LayoutParams btnLp = new LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f);
+                    btnLp.setMargins(7, 5, 7, 5);
+                    btnView.setLayoutParams(btnLp);
+                    btnRowCount++;
                     break;
                 case "ButtonOnOff":
                     ButtonOnOff(linearLayout, featNum, strSplit[1], switchedOn);

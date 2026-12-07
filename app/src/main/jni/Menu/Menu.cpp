@@ -2,9 +2,9 @@
 #include "Menu/Menu.hpp"
 
 void Init(JNIEnv *env, jobject thiz, jobject ctx, jobject title, jobject subtitle) {
-    setText(env, title, OBFUSCATE("<b>GhAzx <font color='#4D8DFF'>Mod</font></b>"));
+    setText(env, title, OBFUSCATE("<b>GhAzx<font color='#4D8DFF'>Games</font></b>"));
 
-    setText(env, subtitle, OBFUSCATE("<b><marquee><font color='#8A93A6'>MOD By GhAzx</font> | <font color='#4D8DFF'>ghzxgamesy.vercel.app</font></marquee></b>"));
+    setText(env, subtitle, "");
 
     Dialog(env,
            ctx,
