@@ -28,16 +28,19 @@ jobjectArray GetFeatureList(JNIEnv *env, jobject context) {
     jobjectArray ret;
 
     const char *features[] = {
-            OBFUSCATE("Toggle_AP tidak terbatas"),            // 0
-            OBFUSCATE("Toggle_Uang tidak berkurang"),         // 1
-            OBFUSCATE("Button_+10000 Uang"),                  // 2
-            OBFUSCATE("Button_+10 AP"),                       // 3
-            OBFUSCATE("Button_+10 Favorability"),             // 4
-            OBFUSCATE("Button_+20 Kepuasan"),                 // 5
-            OBFUSCATE("Button_Naik Level Body"),              // 6
-            OBFUSCATE("Button_Naik Level Mind"),              // 7
-            OBFUSCATE("Button_Naik Level Spirit"),            // 8
-            OBFUSCATE("ButtonLink_Kunjungi web untuk game lainnya_https://ghzxgamesy.vercel.app/")
+            OBFUSCATE("Category_Otomatis"),
+            OBFUSCATE("Toggle_AP tidak terbatas"),
+            OBFUSCATE("Toggle_Uang tidak berkurang"),
+            OBFUSCATE("Category_Tambah sumber daya"),
+            OBFUSCATE("Button_+10000 Uang"),
+            OBFUSCATE("Button_+10 AP"),
+            OBFUSCATE("Button_+10 Favorability"),
+            OBFUSCATE("Button_+20 Kepuasan"),
+            OBFUSCATE("Category_Naik level"),
+            OBFUSCATE("Button_Body"),
+            OBFUSCATE("Button_Mind"),
+            OBFUSCATE("Button_Spirit"),
+            OBFUSCATE("ButtonLink_Website GhAzx_https://ghzxgamesy.vercel.app/")
     };
 
     int Total_Feature = (sizeof features / sizeof features[0]);

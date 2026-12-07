@@ -236,7 +236,7 @@ public class Menu {
         subTitle.setSingleLine(true);
         subTitle.setSelected(true);
         subTitle.setTextColor(TEXT_COLOR);
-        subTitle.setVisibility(View.GONE);
+        subTitle.setVisibility(View.VISIBLE);
         subTitle.setTextSize(10.0f);
         subTitle.setGravity(Gravity.CENTER);
         subTitle.setPadding(0, 0, 0, 5);
@@ -264,8 +264,9 @@ public class Menu {
         Button hideBtn = new Button(context);
         hideBtn.setLayoutParams(lParamsHideBtn);
         hideBtn.setBackgroundColor(Color.TRANSPARENT);
-        hideBtn.setText("HIDE/KILL (Hold)");
+        hideBtn.setText("HIDE");
         hideBtn.setTextColor(TEXT_COLOR);
+        hideBtn.setTextSize(12);
         hideBtn.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
                 mCollapsed.setVisibility(View.VISIBLE);
@@ -292,6 +293,7 @@ public class Menu {
         closeBtn.setBackgroundColor(Color.TRANSPARENT);
         closeBtn.setText("MINIMIZE");
         closeBtn.setTextColor(TEXT_COLOR);
+        closeBtn.setTextSize(12);
         closeBtn.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
                 mCollapsed.setVisibility(View.VISIBLE);
@@ -578,6 +580,7 @@ public class Menu {
         }
         switchR.setText(featName);
         switchR.setTextColor(TEXT_COLOR_2);
+        switchR.setTextSize(13);
         switchR.setPadding(10, 5, 0, 5);
         switchR.setChecked(Preferences.loadPrefBool(featName, featNum, swiOn));
         switchR.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
@@ -650,9 +653,16 @@ public class Menu {
         button.setMinimumHeight(0);
         button.setPadding(0, 18, 0, 18);
         button.setTextColor(TEXT_COLOR_2);
+        button.setTextSize(12);
         button.setAllCaps(false); //Disable caps to support html
         button.setText(Html.fromHtml(featName));
         button.setBackground(roundBg(BTN_COLOR));
+        if (featNum >= 6 && featNum <= 8) {
+            android.graphics.drawable.GradientDrawable gdLv = roundBg(Color.TRANSPARENT);
+            gdLv.setStroke(2, Color.parseColor("#4D8DFF"));
+            button.setBackground(gdLv);
+            button.setTextColor(Color.parseColor("#4D8DFF"));
+        }
         button.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 switch (featNum) {
@@ -685,6 +695,7 @@ public class Menu {
         button.setPadding(0, 18, 0, 18);
         button.setAllCaps(false); //Disable caps to support html
         button.setTextColor(TEXT_COLOR_2);
+        button.setTextSize(12);
         button.setText(Html.fromHtml(featName));
         button.setBackground(roundBg(Color.parseColor("#4D8DFF")));
         button.setOnClickListener(new View.OnClickListener() {
@@ -704,6 +715,7 @@ public class Menu {
         layoutParams.setMargins(7, 5, 7, 5);
         button.setLayoutParams(layoutParams);
         button.setTextColor(TEXT_COLOR_2);
+        button.setTextSize(12);
         button.setAllCaps(false); //Disable caps to support html
 
         final String finalfeatName = featName.replace("OnOff_", "");
@@ -787,6 +799,7 @@ public class Menu {
         button.setLayoutParams(layoutParams);
         button.setBackground(roundBg(BTN_COLOR));
         button.setTextColor(TEXT_COLOR_2);
+        button.setTextSize(12);
         button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -874,6 +887,7 @@ public class Menu {
         button.setLayoutParams(layoutParams);
         button.setBackground(roundBg(BTN_COLOR));
         button.setTextColor(TEXT_COLOR_2);
+        button.setTextSize(12);
         button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -964,6 +978,7 @@ public class Menu {
         button.setLayoutParams(layoutParams);
         button.setBackground(roundBg(BTN_COLOR));
         button.setTextColor(TEXT_COLOR_2);
+        button.setTextSize(12);
         button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

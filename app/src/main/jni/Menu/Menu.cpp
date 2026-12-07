@@ -4,12 +4,12 @@
 void Init(JNIEnv *env, jobject thiz, jobject ctx, jobject title, jobject subtitle) {
     setText(env, title, OBFUSCATE("<b>GhAzx<font color='#4D8DFF'>Games</font></b>"));
 
-    setText(env, subtitle, "");
+    setText(env, subtitle, OBFUSCATE("<font color='#8A93A6'>Mod By GhAzx</font>"));
 
     Dialog(env,
            ctx,
            OBFUSCATE("Selamat datang"),
-           OBFUSCATE("GhAzx Mod siap dipakai. Kunjungi web untuk game lainnya."),
+           OBFUSCATE("GhAzxGames siap dipakai. Kunjungi Website GhAzx."),
            OBFUSCATE("Kunjungi"),
            OBFUSCATE("Tutup"),
            3,
