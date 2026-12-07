@@ -629,6 +629,9 @@ public class Menu {
         button.setMinHeight(0);
         button.setMinimumHeight(0);
         button.setPadding(0, 18, 0, 18);
+        button.setMinHeight(0);
+        button.setMinimumHeight(0);
+        button.setPadding(0, 18, 0, 18);
         button.setTextColor(TEXT_COLOR_2);
         button.setAllCaps(false); //Disable caps to support html
         button.setText(Html.fromHtml(featName));
@@ -657,6 +660,9 @@ public class Menu {
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         layoutParams.setMargins(7, 5, 7, 5);
         button.setLayoutParams(layoutParams);
+        button.setMinHeight(0);
+        button.setMinimumHeight(0);
+        button.setPadding(0, 18, 0, 18);
         button.setMinHeight(0);
         button.setMinimumHeight(0);
         button.setPadding(0, 18, 0, 18);
