@@ -70,7 +70,7 @@ public class Menu {
 
     int TEXT_COLOR = Color.parseColor("#4D8DFF");
     int TEXT_COLOR_2 = Color.parseColor("#FFFFFF");
-    int BTN_COLOR = Color.parseColor("#090B10");
+    int BTN_COLOR = Color.parseColor("#1C2433");
     int MENU_BG_COLOR = Color.parseColor("#F00F1420"); //#AARRGGBB
     int MENU_FEATURE_BG_COLOR = Color.parseColor("#F0090B10"); //#AARRGGBB
     int MENU_WIDTH = 290;
@@ -82,9 +82,9 @@ public class Menu {
     int ICON_SIZE = 45; //Change both width and height of image
     float ICON_ALPHA = 0.7f; //Transparent
     int ToggleON = Color.parseColor("#4D8DFF");
-    int ToggleOFF = Color.parseColor("#1C2433");
+    int ToggleOFF = Color.parseColor("#2A3446");
     int BtnON = Color.parseColor("#4D8DFF");
-    int BtnOFF = Color.parseColor("#1C2433");
+    int BtnOFF = Color.parseColor("#2A3446");
     int CategoryBG = Color.parseColor("#1C2433");
     int SeekBarColor = Color.parseColor("#4D8DFF");
     int SeekBarProgressColor = Color.parseColor("#4D8DFF");
@@ -531,6 +531,13 @@ public class Menu {
         }
     }
 
+    private android.graphics.drawable.GradientDrawable roundBg(int color) {
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setColor(color);
+        g.setCornerRadius(24f);
+        return g;
+    }
+
     private void Switch(LinearLayout linLayout, final int featNum, final String featName, boolean swiOn) {
         final Switch switchR = new Switch(getContext);
         ColorStateList buttonStates = new ColorStateList(
@@ -622,7 +629,7 @@ public class Menu {
         button.setTextColor(TEXT_COLOR_2);
         button.setAllCaps(false); //Disable caps to support html
         button.setText(Html.fromHtml(featName));
-        button.setBackgroundColor(BTN_COLOR);
+        button.setBackground(roundBg(BTN_COLOR));
         button.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 switch (featNum) {
@@ -650,7 +657,7 @@ public class Menu {
         button.setAllCaps(false); //Disable caps to support html
         button.setTextColor(TEXT_COLOR_2);
         button.setText(Html.fromHtml(featName));
-        button.setBackgroundColor(BTN_COLOR);
+        button.setBackground(roundBg(Color.parseColor("#4D8DFF")));
         button.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 Intent intent = new Intent(Intent.ACTION_VIEW);
@@ -674,11 +681,11 @@ public class Menu {
         boolean isOn = Preferences.loadPrefBool(featName, featNum, switchedOn);
         if (isOn) {
             button.setText(Html.fromHtml(finalfeatName + ": ON"));
-            button.setBackgroundColor(BtnON);
+            button.setBackground(roundBg(BtnON));
             isOn = false;
         } else {
             button.setText(Html.fromHtml(finalfeatName + ": OFF"));
-            button.setBackgroundColor(BtnOFF);
+            button.setBackground(roundBg(BtnOFF));
             isOn = true;
         }
         final boolean finalIsOn = isOn;
@@ -690,11 +697,11 @@ public class Menu {
                 //Log.d(TAG, finalfeatName + " " + featNum + " " + isActive2);
                 if (isOn) {
                     button.setText(Html.fromHtml(finalfeatName + ": ON"));
-                    button.setBackgroundColor(BtnON);
+                    button.setBackground(roundBg(BtnON));
                     isOn = false;
                 } else {
                     button.setText(Html.fromHtml(finalfeatName + ": OFF"));
-                    button.setBackgroundColor(BtnOFF);
+                    button.setBackground(roundBg(BtnOFF));
                     isOn = true;
                 }
             }
@@ -749,7 +756,7 @@ public class Menu {
         button.setText(Html.fromHtml(featName + ": <font color='" + NumberTxtColor + "'>" + num + "</font>"));
         button.setAllCaps(false);
         button.setLayoutParams(layoutParams);
-        button.setBackgroundColor(BTN_COLOR);
+        button.setBackground(roundBg(BTN_COLOR));
         button.setTextColor(TEXT_COLOR_2);
         button.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -836,7 +843,7 @@ public class Menu {
         button.setText(Html.fromHtml(featName + ": <font color='" + NumberTxtColor + "'>" + num + "</font>"));
         button.setAllCaps(false);
         button.setLayoutParams(layoutParams);
-        button.setBackgroundColor(BTN_COLOR);
+        button.setBackground(roundBg(BTN_COLOR));
         button.setTextColor(TEXT_COLOR_2);
         button.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -926,7 +933,7 @@ public class Menu {
 
         button.setAllCaps(false);
         button.setLayoutParams(layoutParams);
-        button.setBackgroundColor(BTN_COLOR);
+        button.setBackground(roundBg(BTN_COLOR));
         button.setTextColor(TEXT_COLOR_2);
         button.setOnClickListener(new View.OnClickListener() {
             @Override
