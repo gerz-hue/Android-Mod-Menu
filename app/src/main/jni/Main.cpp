@@ -108,6 +108,12 @@ void hk_SubMoney(void *instance, int v) {
     old_SubMoney(instance, v);
 }
 
+void (*old_SubActionEnergy)(void *instance, int v);
+void hk_SubActionEnergy(void *instance, int v) {
+    if (infAP) return;
+    old_SubActionEnergy(instance, v);
+}
+
 void hack_thread() {
     while (!isLibraryLoaded(targetLibName)) {
         sleep(1);
@@ -125,6 +131,7 @@ void hack_thread() {
     HOOK(targetLibName, "0x1AC88A0", hk_Update, old_Update);
     HOOK(targetLibName, "0x1ACFE64", hk_UseActionEnergy, old_UseActionEnergy);
     HOOK(targetLibName, "0x1ACF3D0", hk_SubMoney, old_SubMoney);
+    HOOK(targetLibName, "0x1ACFF0C", hk_SubActionEnergy, old_SubActionEnergy);
 #elif defined(__arm__)
 #endif
 
